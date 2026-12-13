@@ -319,3 +319,146 @@ project.1/
     package.json
     vite.config.js
 ```
+
+---
+
+# AI Development Experience – CodeZero
+
+## Overview
+
+During the development of TaskFlow – Smart Task Manager, I used the CodeZero VS Code Extension as an AI-assisted development tool.
+
+CodeZero helped me understand the application architecture, analyze frontend and backend components, review API implementation, examine testing procedures, identify potential issues, and prepare project documentation.
+
+I used CodeZero to improve development efficiency while independently reviewing the source code and verifying the application.
+
+## Development Activities
+
+### Activity 1: Application Understanding and Architecture Analysis
+
+**Objective:** Understand the complete MERN-stack application architecture.
+
+**How CodeZero Helped:**
+- Analyzed the frontend and backend project structure.
+- Identified React and Vite frontend components.
+- Examined Node.js and Express.js backend architecture.
+- Reviewed REST API communication and MongoDB integration.
+- Analyzed routes, controllers, middleware, and database models.
+
+**Independent Verification:**
+- Manually inspected frontend and backend source files.
+- Reviewed API routes and database models.
+- Compared the analysis with the actual implementation.
+
+**Outcome:**
+
+Gained a clear understanding of the complete application architecture, data flow, and existing functionality.
+
+### Activity 2: Backend API Analysis and Testing
+
+**Objective:** Review backend API functionality and testing procedures.
+
+**How CodeZero Helped:**
+- Analyzed Express.js routes and controllers.
+- Reviewed API endpoint implementation.
+- Examined Jest and Supertest testing configurations.
+- Identified potential testing gaps and backend issues.
+
+**Independent Verification:**
+- Inspected API endpoints and request handling.
+- Executed the backend test suite.
+- Verified that 14 backend tests passed.
+
+**Outcome:**
+
+Successfully verified the backend test suite and gained a better understanding of API functionality and error handling.
+
+### Activity 3: Frontend Build Verification
+
+**Objective:** Verify frontend application build readiness.
+
+**How CodeZero Helped:**
+- Reviewed React component structure.
+- Examined Vite build configuration.
+- Identified potential frontend issues.
+- Assisted in understanding the production build process.
+
+**Independent Verification:**
+- Reviewed frontend source files.
+- Executed the Vite production build.
+- Confirmed successful compilation.
+
+**Outcome:**
+
+Successfully generated the frontend production build and verified its build readiness.
+
+### Activity 4: Database Configuration and Repository Review
+
+**Objective:** Review database integration and project configuration.
+
+**How CodeZero Helped:**
+- Analyzed MongoDB Atlas connection configuration.
+- Reviewed Mongoose database models.
+- Examined environment variable configuration.
+- Reviewed `.gitignore` settings.
+- Identified files that should not be committed to GitHub.
+
+**Independent Verification:**
+- Inspected database configuration and model files.
+- Checked environment file exclusion rules.
+- Reviewed `.env.example` for placeholder configuration.
+
+**Outcome:**
+
+Improved understanding of database integration, environment configuration, and repository security practices.
+
+### Activity 5: Project Documentation and GitHub Preparation
+
+**Objective:** Prepare project documentation and publish the application on GitHub.
+
+**How CodeZero Helped:**
+- Assisted in analyzing project readiness.
+- Helped organize README documentation.
+- Reviewed installation and configuration instructions.
+- Explained local Git repository and GitHub remote configuration.
+- Helped troubleshoot repository recognition in CodeZero.
+
+**Independent Verification:**
+- Reviewed README instructions against the project configuration.
+- Checked the local Git repository and remote URL.
+- Executed Git push through the VS Code terminal.
+- Confirmed successful upload through terminal output.
+
+**Outcome:**
+
+Prepared structured project documentation and successfully pushed the application to GitHub.
+
+## Summary of CodeZero Activities
+
+| Activity | Result |
+|---|---|
+| Application architecture analysis | Completed |
+| Backend API analysis and testing | 14 tests passed |
+| Frontend build verification | Successful |
+| Database and repository review | Completed |
+| Documentation and GitHub preparation | Completed |
+
+## Benefits of Using CodeZero
+
+- Improved understanding of the MERN-stack architecture.
+- Accelerated project analysis and debugging.
+- Improved awareness of backend testing practices.
+- Identified configuration and repository management issues.
+- Improved technical documentation quality.
+
+## Conclusion
+
+CodeZero served as an AI-assisted development tool throughout the TaskFlow project development and submission preparation process.
+
+It helped me analyze the application, understand the implementation, review testing procedures, identify potential improvements, and prepare the project for GitHub submission.
+
+I independently reviewed the source code, executed backend tests, verified the frontend production build, and checked the final repository configuration.
+
+The experience helped me understand how AI development tools can improve software development productivity while maintaining independent technical verification and code ownership.
+
+---
