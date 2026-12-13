@@ -370,7 +370,8 @@ Suggested screenshots:
 Example:
 
 ```markdown
-![TaskFlow Dashboard](assets/screenshots/dashboard.png)
+
+<img width="2850" height="1636" alt="image" src="https://github.com/user-attachments/assets/d27cfdca-5895-4eae-b920-3314c42e0a10" />
 
 ![Create Task](assets/screenshots/create-task.png)
 
