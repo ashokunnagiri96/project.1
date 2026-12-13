@@ -1,118 +1,156 @@
-# TaskFlow - Smart Task Manager
+# TaskFlow – Smart Task Manager
 
-TaskFlow is a full-stack MERN task management application with a responsive React dashboard, REST API, and MongoDB Atlas persistence.
+TaskFlow is a full-stack MERN task management application featuring a responsive React dashboard, REST API, and MongoDB Atlas persistence.
 
-Users can create, edit, complete, filter, search, and delete tasks. Each task includes a title, description, priority, status, and optional due date.
+Users can create, edit, complete, search, filter, and delete tasks. Each task includes a title, description, priority, status, and optional due date.
 
-## Features
+---
 
-- Create, read, update, and delete tasks
-- Mark tasks as Pending, In Progress, or Completed
-- Assign High, Medium, or Low priority
-- Set optional due dates
-- Automatically identify overdue tasks
-- Search titles and descriptions
-- Filter by priority and status
-- View All, Pending, In Progress, Completed, and Overdue tasks
-- Live dashboard statistics and completion progress
-- Responsive desktop and mobile interface
-- Confirmation dialog for task deletion
-- Centralized API validation and error responses
-- Database degraded mode with HTTP 503 responses
+## 1. Features
 
-## Tech Stack
+- Create, read, update, and delete tasks (CRUD).
+- Mark tasks as Pending, In Progress, or Completed.
+- Assign High, Medium, or Low priority.
+- Set optional due dates.
+- Automatically identify overdue tasks.
+- Search tasks by title and description.
+- Filter tasks by priority and status.
+- View All, Pending, In Progress, Completed, and Overdue tasks.
+- Live dashboard statistics and completion progress.
+- Responsive desktop and mobile interface.
+- Confirmation dialog for task deletion.
+- Centralized API validation and error responses.
+- Database degraded mode with HTTP 503 responses.
+
+---
+
+## 2. Technology Stack
 
 ### Frontend
-
 - React 18
 - Vite
 - Axios
 - CSS
 
 ### Backend
-
 - Node.js
-- Express
+- Express.js
 - Mongoose
-- MongoDB
+- MongoDB Atlas
 - CORS
 - dotenv
 
 ### Testing
-
 - Jest
 - Supertest
 
-## Architecture
+---
+
+## 3. Application Architecture
+
+TaskFlow follows a three-layer MERN architecture.
 
 ```text
-React frontend
-      |
-      | HTTP/JSON
-      v
-Express REST API
-      |
-      | Mongoose
-      v
-MongoDB Atlas
+       React Frontend
+             |
+             | HTTP / JSON
+             |
+             v
+       Express REST API
+             |
+             | Mongoose ODM
+             |
+             v
+         MongoDB Atlas
 ```
 
-The backend is organized into:
+### Backend Structure
 
 ```text
 backend/
-  config/       MongoDB connection
-  controllers/  Request and CRUD logic
-  middleware/   Validation, database guard, and error handling
-  models/       Mongoose schema
-  routes/       REST route definitions
-  tests/        API and database configuration tests
+├── config/
+│   └── MongoDB connection
+├── controllers/
+│   └── Request and CRUD logic
+├── middleware/
+│   └── Validation and error handling
+├── models/
+│   └── Mongoose schemas
+├── routes/
+│   └── REST API route definitions
+├── tests/
+│   └── API and database configuration tests
+├── app.js
+├── server.js
+└── package.json
 ```
 
-The frontend is organized into reusable components, an API service module, and date utilities.
+### Frontend Structure
 
-## Prerequisites
+The frontend is organized into reusable React components, an API service module, and date utilities.
+
+---
+
+## 4. Prerequisites
 
 - Node.js 18 or newer
 - npm
-- A MongoDB Atlas account, or a local MongoDB instance
+- MongoDB Atlas account or local MongoDB instance
+- Git
 
-## Installation
+---
 
-Clone the repository and install both applications:
+## 5. Installation and Setup
+
+### Clone the Repository
 
 ```bash
 git clone <your-repository-url>
 cd project.1
+```
 
+### Install Backend Dependencies
+
+```bash
 cd backend
-npm install
-
-cd ../frontend
 npm install
 ```
 
-## MongoDB Atlas Setup
+### Install Frontend Dependencies
 
-1. Create a MongoDB Atlas cluster.
-2. Create a database user under **Database Access**.
-3. Allow the application IP address under **Network Access**.
-4. Obtain a Node.js connection string.
-5. Add `/taskflow` before the query string to select the TaskFlow database.
+Open a separate terminal:
 
-Example format:
+```bash
+cd frontend
+npm install
+```
+
+---
+
+## 6. MongoDB Atlas Configuration
+
+1. Create a MongoDB Atlas account.
+2. Create a MongoDB cluster.
+3. Create a database user under Database Access.
+4. Allow your application IP address under Network Access.
+5. Obtain a Node.js connection string.
+6. Add `/taskflow` before the query string to select the TaskFlow database.
+
+Example connection string:
 
 ```text
 mongodb+srv://<username>:<password>@<cluster-host>/taskflow?retryWrites=true&w=majority
 ```
 
-URL-encode special characters in usernames or passwords.
+URL-encode special characters in usernames and passwords.
 
-## Environment Variables
+---
 
-### Backend
+## 7. Environment Variables
 
-Create `backend/.env`:
+### Backend Configuration
+
+Create a `.env` file inside the backend directory.
 
 ```env
 PORT=5000
@@ -122,11 +160,11 @@ MONGO_URI=mongodb+srv://<username>:<password>@<cluster-host>/taskflow?retryWrite
 
 `MONGODB_URI` is also accepted as an alias for `MONGO_URI`.
 
-Never commit `backend/.env`. Use `backend/.env.example` as the safe template.
+Never commit `backend/.env` to GitHub. Use `backend/.env.example` as the safe configuration template.
 
-### Frontend
+### Frontend Configuration
 
-Create `frontend/.env` when a custom API URL is required:
+Create `frontend/.env` when a custom API URL is required.
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -134,35 +172,49 @@ VITE_API_URL=http://localhost:5000/api
 
 The frontend uses `http://localhost:5000/api` by default.
 
-Never place MongoDB credentials or other secrets in frontend environment variables.
+Never expose MongoDB credentials or private secrets through frontend environment variables.
 
-## Running the Project
+---
 
-Start the backend:
+## 8. Running the Application
+
+### Start the Backend
 
 ```bash
 cd backend
 npm run dev
 ```
 
-The API runs on `http://localhost:5000`.
+Backend URL:
 
-Start the frontend in a separate terminal:
+```text
+http://localhost:5000
+```
+
+### Start the Frontend
+
+Open a separate terminal:
 
 ```bash
 cd frontend
 npm run dev
 ```
 
-Open the URL printed by Vite, normally `http://localhost:5173`.
+Open the URL printed by Vite, normally:
 
-Check the API health:
+```text
+http://localhost:5173
+```
+
+### API Health Check
 
 ```text
 http://localhost:5000/api/health
 ```
 
-## API Reference
+---
+
+## 9. REST API Documentation
 
 Base URL:
 
@@ -170,25 +222,44 @@ Base URL:
 http://localhost:5000/api
 ```
 
-| Method | Endpoint | Description |
+### API Endpoints
+
+| HTTP Method | Endpoint | Description |
 |---|---|---|
 | GET | `/health` | Check API and database status |
-| GET | `/tasks` | List tasks and dashboard statistics |
-| GET | `/tasks/:id` | Retrieve a task |
-| POST | `/tasks` | Create a task |
-| PUT | `/tasks/:id` | Update a task |
+| GET | `/tasks` | Retrieve tasks and dashboard statistics |
+| GET | `/tasks/:id` | Retrieve a specific task |
+| POST | `/tasks` | Create a new task |
+| PUT | `/tasks/:id` | Update an existing task |
 | DELETE | `/tasks/:id` | Delete a task |
 
-### Task Filters
+### Task Filtering and Search
+
+Search tasks:
 
 ```text
 GET /api/tasks?search=meeting
+```
+
+Filter by priority:
+
+```text
 GET /api/tasks?priority=High
+```
+
+Filter by status:
+
+```text
 GET /api/tasks?status=Completed
+```
+
+Retrieve overdue tasks:
+
+```text
 GET /api/tasks?overdue=true
 ```
 
-Filters can be combined.
+Multiple filters can be combined.
 
 ### Create Task Example
 
@@ -205,33 +276,37 @@ curl -X POST http://localhost:5000/api/tasks \
 ```
 
 Valid priorities:
-
 - High
 - Medium
 - Low
 
 Valid statuses:
-
 - Pending
 - In Progress
 - Completed
 
-## Task Model
+---
 
-| Field | Type | Requirements |
+## 10. Database Model
+
+| Field | Data Type | Description |
 |---|---|---|
-| `_id` | ObjectId | Generated by MongoDB |
-| `title` | String | Required, 1-150 characters |
+| `_id` | ObjectId | MongoDB-generated identifier |
+| `title` | String | Required, 1–150 characters |
 | `description` | String | Optional, maximum 1000 characters |
 | `priority` | String | High, Medium, or Low |
 | `status` | String | Pending, In Progress, or Completed |
-| `dueDate` | Date | Optional |
-| `createdAt` | Date | Generated automatically |
-| `updatedAt` | Date | Updated automatically |
+| `dueDate` | Date | Optional task deadline |
+| `createdAt` | Date | Automatically generated |
+| `updatedAt` | Date | Automatically updated |
 
-## Testing
+---
 
-Run backend tests:
+## 11. Testing and Verification
+
+TaskFlow uses Jest and Supertest for backend API testing.
+
+### Run Backend Tests
 
 ```bash
 cd backend
@@ -240,16 +315,16 @@ npm test
 
 The test suite covers:
 
-- Task CRUD operations
-- Search and filtering
-- Dashboard statistics
-- Status updates
-- Invalid payloads and ObjectIds
-- Database unavailable responses
-- Unknown routes
-- MongoDB environment configuration
+- Task CRUD operations.
+- Search and filtering.
+- Dashboard statistics.
+- Status updates.
+- Invalid payloads and ObjectIds.
+- Database unavailable responses.
+- Unknown routes.
+- MongoDB environment configuration.
 
-Build the frontend:
+### Frontend Production Build
 
 ```bash
 cd frontend
@@ -258,79 +333,86 @@ npm run build
 
 ### Verified Results
 
-- Backend Jest and Supertest: 2 suites passed, 14 tests passed
-- Frontend Vite production build: successful
-- Live MongoDB Atlas connectivity: not yet verified
-- Browser end-to-end verification: pending
+| Verification | Result |
+|---|---|
+| Backend Jest test suites | 2 suites passed |
+| Backend test cases | 14 tests passed |
+| Frontend Vite production build | Successful |
+| Live MongoDB Atlas connectivity | Not yet verified |
+| Browser end-to-end verification | Pending |
 
-## Manual Verification
+### Manual Verification
 
-1. Start the backend and frontend.
-2. Create a task.
-3. Confirm it appears after a refresh.
-4. Edit the task and change its status.
-5. Filter and search for the task.
-6. Verify overdue and completed behavior.
-7. Delete the task and confirm the confirmation dialog.
-8. Check browser developer tools for unexpected network or console errors.
+1. Start the backend and frontend servers.
+2. Create a new task.
+3. Refresh the application and confirm the task appears.
+4. Edit the task and update its status.
+5. Search for tasks by title or description.
+6. Apply priority and status filters.
+7. Verify overdue and completed task behavior.
+8. Delete a task and verify the confirmation dialog.
+9. Check browser developer tools for unexpected network or console errors.
 
-## Known Limitations
+---
 
-- There is currently no user authentication or multi-user isolation.
-- Tests mock the Mongoose task model; live Atlas connectivity should be verified separately.
-- There is no pagination, sorting, or automated frontend end-to-end suite.
-- The application is prepared for local use and needs deployment configuration for hosted environments.
+## 12. Application Screenshots
 
-## Future Improvements
+Add screenshots of the actual running application in this section.
 
-- Add authentication and per-user task ownership
-- Add tags or task categories
-- Add pagination and server-side sorting
-- Add due-date reminders or notifications
-- Add drag-and-drop Kanban view
-- Add React component and browser end-to-end tests
-- Add CI/CD and hosted deployment configuration
-- Add API documentation with OpenAPI or Swagger
+Suggested screenshots:
 
-## Repository Structure
+- TaskFlow Dashboard
+- Create Task Interface
+- Edit Task Interface
+- Task Filtering and Search
+- Dashboard Statistics
 
-```text
-project.1/
-  README.md
-  backend/
-    config/
-    controllers/
-    middleware/
-    models/
-    routes/
-    tests/
-    app.js
-    server.js
-    package.json
-  frontend/
-    public/
-    src/
-      components/
-      services/
-      utils/
-      App.jsx
-      main.jsx
-      index.css
-    package.json
-    vite.config.js
+Example:
+
+```markdown
+![TaskFlow Dashboard](assets/screenshots/dashboard.png)
+
+![Create Task](assets/screenshots/create-task.png)
+
+![Task Filtering](assets/screenshots/task-filtering.png)
 ```
 
 ---
 
-# AI Development Experience – CodeZero
+## 13. Known Limitations
+
+- User authentication and multi-user isolation are not currently implemented.
+- Backend tests mock the Mongoose task model; live Atlas connectivity needs separate verification.
+- Pagination and server-side sorting are not currently implemented.
+- Automated frontend end-to-end testing is not included.
+- Deployment configuration is required for hosted environments.
+
+---
+
+## 14. Future Improvements
+
+- Implement user authentication and authorization.
+- Introduce per-user task ownership.
+- Add tags and task categories.
+- Implement pagination and server-side sorting.
+- Add due-date reminders and notifications.
+- Introduce a drag-and-drop Kanban board.
+- Add React component and browser end-to-end tests.
+- Integrate CI/CD pipelines.
+- Deploy the application to a cloud platform.
+- Add OpenAPI/Swagger API documentation.
+
+---
+
+# 15. AI Development Experience – CodeZero
 
 ## Overview
 
-During the development of TaskFlow – Smart Task Manager, I used the CodeZero VS Code Extension as an AI-assisted development tool.
+During the development and preparation of TaskFlow – Smart Task Manager, I used the CodeZero VS Code Extension as an AI-assisted development tool.
 
 CodeZero helped me understand the application architecture, analyze frontend and backend components, review API implementation, examine testing procedures, identify potential issues, and prepare project documentation.
 
-I used CodeZero to improve development efficiency while independently reviewing the source code and verifying the application.
+I used CodeZero to improve development efficiency while independently reviewing the source code and verifying the results.
 
 ## Development Activities
 
@@ -350,7 +432,7 @@ I used CodeZero to improve development efficiency while independently reviewing 
 - Reviewed API routes and database models.
 - Compared the analysis with the actual implementation.
 
-**Outcome:**
+**Final Outcome:**
 
 Gained a clear understanding of the complete application architecture, data flow, and existing functionality.
 
@@ -369,7 +451,7 @@ Gained a clear understanding of the complete application architecture, data flow
 - Executed the backend test suite.
 - Verified that 14 backend tests passed.
 
-**Outcome:**
+**Final Outcome:**
 
 Successfully verified the backend test suite and gained a better understanding of API functionality and error handling.
 
@@ -388,7 +470,7 @@ Successfully verified the backend test suite and gained a better understanding o
 - Executed the Vite production build.
 - Confirmed successful compilation.
 
-**Outcome:**
+**Final Outcome:**
 
 Successfully generated the frontend production build and verified its build readiness.
 
@@ -408,7 +490,7 @@ Successfully generated the frontend production build and verified its build read
 - Checked environment file exclusion rules.
 - Reviewed `.env.example` for placeholder configuration.
 
-**Outcome:**
+**Final Outcome:**
 
 Improved understanding of database integration, environment configuration, and repository security practices.
 
@@ -424,18 +506,18 @@ Improved understanding of database integration, environment configuration, and r
 - Helped troubleshoot repository recognition in CodeZero.
 
 **Independent Verification:**
-- Reviewed README instructions against the project configuration.
+- Reviewed README instructions against project configuration.
 - Checked the local Git repository and remote URL.
 - Executed Git push through the VS Code terminal.
 - Confirmed successful upload through terminal output.
 
-**Outcome:**
+**Final Outcome:**
 
 Prepared structured project documentation and successfully pushed the application to GitHub.
 
 ## Summary of CodeZero Activities
 
-| Activity | Result |
+| Development Activity | Result |
 |---|---|
 | Application architecture analysis | Completed |
 | Backend API analysis and testing | 14 tests passed |
@@ -445,11 +527,12 @@ Prepared structured project documentation and successfully pushed the applicatio
 
 ## Benefits of Using CodeZero
 
-- Improved understanding of the MERN-stack architecture.
+- Improved understanding of MERN-stack architecture.
 - Accelerated project analysis and debugging.
-- Improved awareness of backend testing practices.
+- Improved understanding of backend testing practices.
 - Identified configuration and repository management issues.
 - Improved technical documentation quality.
+- Supported a more structured development workflow.
 
 ## Conclusion
 
@@ -459,6 +542,17 @@ It helped me analyze the application, understand the implementation, review test
 
 I independently reviewed the source code, executed backend tests, verified the frontend production build, and checked the final repository configuration.
 
-The experience helped me understand how AI development tools can improve software development productivity while maintaining independent technical verification and code ownership.
+This experience helped me understand how AI development tools can improve software development productivity while maintaining independent technical verification and code ownership.
 
 ---
+
+## 16. GitHub Repository
+
+**Project:** TaskFlow – Smart Task Manager
+
+**Repository:** [GitHub Repository](https://github.com/ashokkunagiri96/project.1)
+
+**Visibility:** Public
+
+**Technology:** MERN Stack
+
