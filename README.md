@@ -370,10 +370,11 @@ Suggested screenshots:
 Example:
 
 ```markdown
-
+![TaskFlow Dashboard](screenshots/taskflow-dashboard.webp)
 <img width="2850" height="1636" alt="image" src="https://github.com/user-attachments/assets/d27cfdca-5895-4eae-b920-3314c42e0a10" />
 
 ![Create Task](assets/screenshots/create-task.png)
+<img width="2864" height="1702" alt="image" src="https://github.com/user-attachments/assets/77459f73-fb49-43f7-a63c-d093353e1375" />
 
 ![Task Filtering](assets/screenshots/task-filtering.png)
 ```
