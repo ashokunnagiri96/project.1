@@ -1,0 +1,31 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run TaskFlow Frontend",
+			"type": "shell",
+			"command": "C:\\Users\\share\\AppData\\Local\\TaskFlow\\runtime\\node-v24.24.0-win-x64\\node.exe",
+			"args": [
+				"project.1\\frontend\\node_modules\\vite\\bin\\vite.js",
+				"project.1\\frontend",
+				"--host",
+				"127.0.0.1"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run TaskFlow Backend",
+			"type": "shell",
+			"command": "C:\\Users\\share\\AppData\\Local\\TaskFlow\\runtime\\node-v24.24.0-win-x64\\node.exe",
+			"args": [
+				"server.js"
+			],
+			"options": {
+				"cwd": "C:\\Users\\share\\Downloads\\project.1\\project.1\\backend"
+			},
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}
